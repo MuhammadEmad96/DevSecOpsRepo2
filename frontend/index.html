@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes – DevSecOps Practice 2 (intentionally insecure)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Notes</h1>
+      <p class="warning">Intentionally vulnerable practice app. Do not deploy.</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Search my notes</h2>
+        <form id="search-form">
+          <input id="search" placeholder="Search by title" />
+          <button type="submit">Search</button>
+        </form>
+        <ul id="results"></ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
