@@ -178,14 +178,20 @@ jobs:
         uses: github/codeql-action/autobuild@v4
 
       - name: Perform CodeQL analysis and upload SARIF
+        id: analyze
         uses: github/codeql-action/analyze@v4
         with:
           category: codeql
+          output: codeql-results
+
       - name: Fail when CodeQL finds security issues
         run: |
-          count=$(jq '[.runs[].results[]] | length' codeql-results/*.sarif)
+          count=$(jq '[.runs[].results[]] | length' "${{ steps.analyze.outputs.sarif-output }}"/*.sarif)
           echo "CodeQL findings: $count"
-          if [ "$count" -gt 0 ]; then exit 1; fi
+          if [ "$count" -gt 0 ]; then
+            echo "::error::CodeQL found $count security issue(s). See Security > Code scanning."
+            exit 1
+          fi
 
   # ---------------------------------------------------------------
   # Job 7: Deploy - runs only after build AND all security gates pass
