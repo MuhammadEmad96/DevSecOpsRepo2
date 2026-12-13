@@ -1,0 +1,40 @@
+{
+  "name": "devsecops-practice-2",
+  "version": "1.0.0",
+  "description": "Practice 2: notes app used to exercise a DevSecOps GitHub Actions pipeline. The 10 planted vulnerabilities have been fixed.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev:frontend": "vite frontend",
+    "lint": "bash scripts/lint.sh",
+    "test": "bash scripts/test.sh",
+    "build": "bash scripts/build.sh"
+  },
+  "dependencies": {
+    "axios": "1.22.0",
+    "better-sqlite3": "13.2.0",
+    "express": "4.22.3",
+    "express-rate-limit": "8.7.6",
+    "lodash": "4.18.1",
+    "minimist": "1.2.8",
+    "moment": "2.31.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "jest": "30.5.2",
+    "supertest": "7.3.2",
+    "vite": "8.4.1"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/backend/tests"
+    ]
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
