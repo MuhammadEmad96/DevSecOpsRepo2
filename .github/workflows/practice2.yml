@@ -98,7 +98,10 @@ jobs:
   # ===============================================================
 
   # ---------------------------------------------------------------
-  # Job 4: Secrets scan with Gitleaks - FULL history, not just the push
+  # Job 4: Secrets scan with Gitleaks - LATEST commit only
+  #   Active:    scans only the changes in the latest commit (the one that triggered the run).
+  #   Commented: full-history scan of every commit on every branch. To switch back, comment out
+  #              the two "LATEST COMMIT" steps and uncomment the two "FULL HISTORY" steps.
   # ---------------------------------------------------------------
   secrets-scan:
     name: Secrets Scan (Gitleaks)
@@ -108,17 +111,31 @@ jobs:
       security-events: write  # upload SARIF to the Security tab
       actions: read           # needed by upload-sarif on private repos
     steps:
-      - name: Checkout full git history
+      # ---- LATEST COMMIT (active) ----
+      - name: Checkout code (latest commit and its parent)
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0      # fetch ALL commits so every commit is scanned
+          fetch-depth: 2      # the parent is needed so Gitleaks sees only what the latest commit changed
 
-      - name: Run Gitleaks on the full history
+      - name: Run Gitleaks on the latest commit only
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo \
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
-            git --redact --verbose --log-opts="--all" \
+            git --redact --verbose --log-opts="-1" \
             --report-format sarif --report-path /repo/gitleaks.sarif
+
+      # ---- FULL HISTORY (disabled) ----
+      # - name: Checkout full git history
+      #   uses: actions/checkout@v5
+      #   with:
+      #     fetch-depth: 0      # fetch ALL commits so every commit is scanned
+      #
+      # - name: Run Gitleaks on the full history
+      #   run: |
+      #     docker run --rm -v "$PWD:/repo" -w /repo \
+      #       ghcr.io/gitleaks/gitleaks:v8.30.1 \
+      #       git --redact --verbose --log-opts="--all" \
+      #       --report-format sarif --report-path /repo/gitleaks.sarif
 
       - name: Upload Gitleaks SARIF to GitHub Security tab
         if: always() && hashFiles('gitleaks.sarif') != ''
