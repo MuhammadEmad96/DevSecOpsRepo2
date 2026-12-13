@@ -1,5 +1,5 @@
 // Starts the HTTP server. Usage: node backend/src/server.js [--port 3000]
-// [VULN-007][DEPENDENCY][CVE-2021-44906][Critical] Vulnerable dependency minimist 1.2.0: minimist 1.2.0 has prototype pollution when parsing crafted arguments (CVE-2020-7598, CVE-2021-44906). Fix: upgrade minimist to 1.2.6 or later.
+// [FIXED VULN-007] minimist upgraded from 1.2.0 to 1.2.8 (fixes CVE-2020-7598, CVE-2021-44906).
 const minimist = require('minimist');
 const app = require('./app');
 const config = require('./config');

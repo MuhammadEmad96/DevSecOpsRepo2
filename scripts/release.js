@@ -1,15 +1,17 @@
 // Maintainer helper: creates a GitHub release for a tag.
-// Usage: node scripts/release.js <tag>
+// Usage: GITHUB_TOKEN=<token> node scripts/release.js <tag>
 const axios = require('axios');
 
-// [VULN-002][SECRET][CWE-798][Critical] Hardcoded GitHub personal access token: anyone who reads this file can write to the repositories it can reach. Fix: delete it, revoke the token and use the GITHUB_TOKEN that Actions provides or a repository secret.
-const GITHUB_TOKEN = 'ghp_Z4nT8qL2wX7vK9mR3bY6cH1pJ5sD0fAeUgWo';
+// [FIXED VULN-002] The hardcoded GitHub token was removed. The token now comes from the environment
+// (in GitHub Actions, use the built-in GITHUB_TOKEN or a repository secret). The old token must be revoked.
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
 async function createRelease(tag) {
+  if (!GITHUB_TOKEN) throw new Error('GITHUB_TOKEN environment variable is not set');
   const response = await axios.post(
     'https://api.github.com/repos/example-org/practice-2/releases',
     { tag_name: tag, name: tag },
-    { headers: { Authorization: `token ${GITHUB_TOKEN}` } },
+    { headers: { Authorization: `Bearer ${GITHUB_TOKEN}` } },
   );
   return response.status;
 }
@@ -17,7 +19,7 @@ async function createRelease(tag) {
 if (require.main === module) {
   const tag = process.argv[2];
   if (!tag) {
-    console.error('Usage: node scripts/release.js <tag>');
+    console.error('Usage: GITHUB_TOKEN=<token> node scripts/release.js <tag>');
     process.exit(1);
   }
   createRelease(tag)

@@ -3,3 +3,8 @@ dist/
 build/
 coverage/
 *.log
+# Never commit secrets
+.env
+.env.*
+*.key
+*.pem

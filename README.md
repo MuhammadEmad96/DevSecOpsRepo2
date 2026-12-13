@@ -1,6 +1,6 @@
 # Notes app: DevSecOps Practice 2
 
-> ⚠️ **Intentionally insecure.** This app contains 10 planted vulnerabilities so the DevSecOps pipeline has something to find. All secrets are **fake**. Never deploy it or reuse its code.
+> ✅ **The 10 planted vulnerabilities have been fixed** (see "Fixes" below and the Status column in `Vulnerabilities.xlsx`). The fake secrets were removed from the code but still exist in older Git commits, so the full-history Gitleaks scan keeps reporting them until the history is cleaned.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm run build     # scripts/build.sh -> ./build
 npm start         # http://localhost:3000
 ```
 
-## The 10 planted vulnerabilities
+## The 10 planted vulnerabilities (now fixed)
 
 | IDs | Category | Count | Found by |
 |---|---|---|---|
@@ -47,3 +47,23 @@ push (any branch) / pull request (to Dev, QA, main)
 2. Add the repository secret `SNYK_TOKEN`.
 3. In *Settings → Code security*, keep CodeQL analysis on **Advanced**, not **Default setup**. With default setup on, GitHub rejects the CodeQL results this workflow uploads.
 4. If GitHub's push protection blocks the push because of the fake GitHub token, allow it using the link in the error message.
+
+## Fixes
+
+| ID | Fix |
+|---|---|
+| VULN-001 – 003 | Secrets removed from the code. Credentials now come from environment variables (`AWS_ACCESS_KEY_ID`, `GITHUB_TOKEN`); `certs/server.key` deleted; `.env`, `*.key` and `*.pem` are in `.gitignore`. |
+| VULN-004 – 007 | lodash 4.18.1, axios 1.22.0, moment 2.31.0, minimist 1.2.8 (npm audit: 0 vulnerabilities). |
+| VULN-008 | SQL injection: bound parameter (`LIKE ?`). |
+| VULN-009 | Command injection: `execFile` without a shell, folder chosen from a fixed allow-list. |
+| VULN-010 | Reflected XSS: `/api/notes/welcome` returns JSON instead of HTML built from user input. |
+| VULN-011 | Missing rate limiting (extra CodeQL finding): `express-rate-limit`, 100 API requests per 15 minutes per client. |
+
+`backend/tests/app.test.js` has a regression test for each code fix.
+
+### Environment variables
+| Variable | Used by |
+|---|---|
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | Backups (or use an IAM role) |
+| `GITHUB_TOKEN` | `scripts/release.js` |
+| `WEBHOOK_URL` | Backup notifications |

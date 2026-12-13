@@ -1,7 +1,7 @@
 {
   "name": "devsecops-practice-2",
   "version": "1.0.0",
-  "description": "Practice 2: INTENTIONALLY VULNERABLE notes app (10 planted vulnerabilities) for a DevSecOps GitHub Actions pipeline. Do not deploy.",
+  "description": "Practice 2: notes app used to exercise a DevSecOps GitHub Actions pipeline. The 10 planted vulnerabilities have been fixed.",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -12,12 +12,13 @@
     "build": "bash scripts/build.sh"
   },
   "dependencies": {
-    "axios": "0.21.0",
+    "axios": "1.22.0",
     "better-sqlite3": "13.2.0",
     "express": "4.22.3",
-    "lodash": "4.17.15",
-    "minimist": "1.2.0",
-    "moment": "2.29.1"
+    "express-rate-limit": "8.7.6",
+    "lodash": "4.18.1",
+    "minimist": "1.2.8",
+    "moment": "2.31.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
